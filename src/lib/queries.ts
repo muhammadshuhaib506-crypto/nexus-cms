@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "./supabase";
+import { supabase, supabaseConfigured } from "./supabase";
 import type {
   Award,
   Category,
@@ -26,6 +26,7 @@ export function useSettings() {
   return useQuery({
     queryKey: ["site_settings"],
     staleTime: STALE,
+    enabled: supabaseConfigured,
     queryFn: () => unwrap<SiteSettings>(supabase.from("site_settings").select("*").eq("id", 1).single()),
   });
 }

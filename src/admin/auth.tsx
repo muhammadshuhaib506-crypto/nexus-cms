@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
-import { supabase } from "@/lib/supabase";
+import { supabase, supabaseConfigured } from "@/lib/supabase";
 
 type AuthState = {
   session: Session | null;
@@ -26,6 +26,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    if (!supabaseConfigured) {
+      setLoading(false);
+      return;
+    }
     supabase.auth.getSession().then(async ({ data }) => {
       if (!active) return;
       setSession(data.session);
