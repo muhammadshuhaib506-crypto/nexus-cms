@@ -18,6 +18,7 @@ site are included and loaded into the database on setup.
    1. `supabase/migrations/0001_schema.sql` — tables, security policies, storage bucket
    2. `supabase/migrations/0002_seed.sql` — all original website content
    3. `supabase/migrations/0003_media_functions.sql` — image library helpers
+   4. `supabase/migrations/0004_hardening.sql` — security hardening
 3. **Authentication → Providers → Email:** keep Email enabled and **turn off "Allow new users to sign up"** (only invited admins should exist).
 4. **Authentication → Users → Add user → Create new user:** enter the client's email and a strong password (tick *Auto confirm user*).
 5. Make that user an admin — in the SQL Editor run:
