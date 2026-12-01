@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { z } from "zod";
-import { supabase } from "@/lib/supabase";
+import { supabase, supabaseConfigured } from "@/lib/supabase";
 import { SiteImage } from "@/components/site/SiteImage";
 import { Reveal } from "@/components/site/Reveal";
 import { Seo } from "@/components/site/Seo";
@@ -57,6 +57,10 @@ export default function Contact() {
       return;
     }
     setErrors({});
+    if (!supabaseConfigured) {
+      setStatus("error");
+      return;
+    }
     setStatus("sending");
     const { error } = await supabase.from("enquiries").insert({
       full_name: parsed.data.fullName,

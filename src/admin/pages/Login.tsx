@@ -5,7 +5,7 @@ import { Lock } from "lucide-react";
 import { useAuth } from "../auth";
 import { Spinner } from "../ui";
 import { useSettings } from "@/lib/queries";
-import { supabase } from "@/lib/supabase";
+import { supabase, supabaseConfigured } from "@/lib/supabase";
 
 export default function Login() {
   const { session, isAdmin, signIn, loading } = useAuth();
@@ -52,6 +52,11 @@ export default function Login() {
           {settings?.logo_url && <img src={settings.logo_url} alt={settings.site_name} className="mx-auto h-14 object-contain" />}
           <p className="eyebrow mt-4 text-earth">Website admin</p>
         </div>
+        {!supabaseConfigured && (
+          <p className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+            The admin dashboard is not connected to its database yet. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in the hosting settings and redeploy.
+          </p>
+        )}
         <form onSubmit={onSubmit} className="admin-card space-y-5 p-6 shadow-sm" noValidate>
           <div>
             <label htmlFor="email" className="admin-label">Email</label>

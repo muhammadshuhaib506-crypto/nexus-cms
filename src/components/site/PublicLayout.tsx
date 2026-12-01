@@ -5,7 +5,6 @@ import { SiteFooter } from "./SiteFooter";
 import { FloatingSocialButtons } from "./SocialButtons";
 import { Seo } from "./Seo";
 import { useSettings } from "@/lib/queries";
-import { supabaseConfigured } from "@/lib/supabase";
 
 export function PublicLayout() {
   const { data: settings, error } = useSettings();
@@ -14,13 +13,13 @@ export function PublicLayout() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
-  if (!supabaseConfigured || error) {
+  if (error) {
     return (
       <div className="flex min-h-screen items-center justify-center p-6 text-center">
         <div className="max-w-md">
           <h1 className="display-2 text-3xl">Website temporarily unavailable</h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            {supabaseConfigured ? "We couldn't load the site content. Please refresh in a moment." : "The site is not connected to its database yet (missing environment variables)."}
+            We couldn't load the site content. Please refresh in a moment.
           </p>
         </div>
       </div>
